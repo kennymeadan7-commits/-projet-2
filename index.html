@@ -1,22 +1,113 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" type="text/css" href="./css/style.css">
-    <title>Accueil</title>
+    <title>FootAnalytics — Plateforme d'analyse de matchs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
-    <header>
-        <div class="logo">CHINA STORE</div>
-        <nav>
-            <ul>
-                <li><a href="#">Accueil</a></li>
-                <li><a href="#">Categories</a></li>
-                <li><a href="#">Apropos</a></li>
-                <li><a href="#">Contact</a></li>
-            </ul>
-        </nav>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">⚽</span>
+            <div>
+                <h1>FootAnalytics</h1>
+                <p>Plateforme d'analyse de matchs de football</p>
+            </div>
+        </div>
+        <button id="btn-nouveau" class="btn btn-primary">+ Nouveau match</button>
     </header>
+
+    <main class="layout">
+        <!-- Panneau latéral : liste des matchs -->
+        <aside class="sidebar">
+            <div class="sidebar-head">
+                <h2>Matchs</h2>
+                <select id="filtre-competition" class="select">
+                    <option value="all">Toutes les compétitions</option>
+                </select>
+            </div>
+            <ul id="liste-matchs" class="match-list"></ul>
+        </aside>
+
+        <!-- Zone d'analyse -->
+        <section class="content" id="contenu-analyse">
+            <!-- Rempli dynamiquement par js/app.js -->
+        </section>
+    </main>
+
+    <!-- Modale d'ajout de match -->
+    <div id="modale" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-head">
+                <h2>Ajouter un match à analyser</h2>
+                <button id="fermer-modale" class="btn-icon" aria-label="Fermer">✕</button>
+            </div>
+            <form id="form-match" class="form">
+                <div class="form-row">
+                    <label>Compétition
+                        <input name="competition" required placeholder="Ex. Ligue 1">
+                    </label>
+                    <label>Date
+                        <input name="date" type="date" required>
+                    </label>
+                    <label>Stade
+                        <input name="stade" placeholder="Ex. Parc des Princes">
+                    </label>
+                </div>
+
+                <div class="form-teams">
+                    <fieldset>
+                        <legend>Équipe à domicile</legend>
+                        <label>Nom<input name="dom_nom" required placeholder="Ex. PSG"></label>
+                        <div class="grid-2">
+                            <label>Score<input name="dom_score" type="number" min="0" value="0"></label>
+                            <label>Possession %<input name="dom_possession" type="number" min="0" max="100" value="50"></label>
+                            <label>Tirs<input name="dom_tirs" type="number" min="0" value="0"></label>
+                            <label>Tirs cadrés<input name="dom_tirsCadres" type="number" min="0" value="0"></label>
+                            <label>xG<input name="dom_xg" type="number" min="0" step="0.1" value="0"></label>
+                            <label>Passes<input name="dom_passes" type="number" min="0" value="0"></label>
+                            <label>Précision passes %<input name="dom_precisionPasses" type="number" min="0" max="100" value="80"></label>
+                            <label>Corners<input name="dom_corners" type="number" min="0" value="0"></label>
+                            <label>Fautes<input name="dom_fautes" type="number" min="0" value="0"></label>
+                            <label>Cartons jaunes<input name="dom_cartonsJaunes" type="number" min="0" value="0"></label>
+                            <label>Cartons rouges<input name="dom_cartonsRouges" type="number" min="0" value="0"></label>
+                            <label>Hors-jeu<input name="dom_horsJeu" type="number" min="0" value="0"></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Équipe à l'extérieur</legend>
+                        <label>Nom<input name="ext_nom" required placeholder="Ex. OM"></label>
+                        <div class="grid-2">
+                            <label>Score<input name="ext_score" type="number" min="0" value="0"></label>
+                            <label>Possession %<input name="ext_possession" type="number" min="0" max="100" value="50"></label>
+                            <label>Tirs<input name="ext_tirs" type="number" min="0" value="0"></label>
+                            <label>Tirs cadrés<input name="ext_tirsCadres" type="number" min="0" value="0"></label>
+                            <label>xG<input name="ext_xg" type="number" min="0" step="0.1" value="0"></label>
+                            <label>Passes<input name="ext_passes" type="number" min="0" value="0"></label>
+                            <label>Précision passes %<input name="ext_precisionPasses" type="number" min="0" max="100" value="80"></label>
+                            <label>Corners<input name="ext_corners" type="number" min="0" value="0"></label>
+                            <label>Fautes<input name="ext_fautes" type="number" min="0" value="0"></label>
+                            <label>Cartons jaunes<input name="ext_cartonsJaunes" type="number" min="0" value="0"></label>
+                            <label>Cartons rouges<input name="ext_cartonsRouges" type="number" min="0" value="0"></label>
+                            <label>Hors-jeu<input name="ext_horsJeu" type="number" min="0" value="0"></label>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="annuler-modale" class="btn">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Enregistrer l'analyse</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/app.js"></script>
 </body>
 </html>
