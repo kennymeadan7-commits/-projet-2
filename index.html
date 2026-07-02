@@ -1,22 +1,145 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Plateforme d'analyse de matchs de football avec statistiques, tendances et insights tactiques.">
     <link rel="stylesheet" type="text/css" href="./css/style.css">
-    <title>Accueil</title>
+    <title>FootVision - Analyse des matchs de football</title>
 </head>
 <body>
-    <header>
-        <div class="logo">CHINA STORE</div>
-        <nav>
+    <header class="site-header">
+        <a class="logo" href="#" aria-label="Retour a l'accueil FootVision">FootVision</a>
+        <nav aria-label="Navigation principale">
             <ul>
-                <li><a href="#">Accueil</a></li>
-                <li><a href="#">Categories</a></li>
-                <li><a href="#">Apropos</a></li>
-                <li><a href="#">Contact</a></li>
+                <li><a href="#dashboard">Tableau de bord</a></li>
+                <li><a href="#stats">Statistiques</a></li>
+                <li><a href="#tactique">Tactique</a></li>
+                <li><a href="#rapports">Rapports</a></li>
             </ul>
         </nav>
+        <a class="header-action" href="#demo">Demander une demo</a>
     </header>
+
+    <main>
+        <section class="hero" id="dashboard">
+            <div class="hero-content">
+                <p class="eyebrow">Analyse de performance football</p>
+                <h1>Transformez chaque match en decisions tactiques claires.</h1>
+                <p class="hero-text">
+                    Centralisez les donnees de match, comparez les equipes et detectez les
+                    tendances qui font gagner du temps aux analystes, coachs et recruteurs.
+                </p>
+                <div class="hero-actions">
+                    <a class="button primary" href="#stats">Explorer les stats</a>
+                    <a class="button secondary" href="#rapports">Voir un rapport</a>
+                </div>
+            </div>
+
+            <aside class="match-card" aria-label="Resume du match en direct">
+                <div class="match-status">Live - 67'</div>
+                <div class="teams">
+                    <div>
+                        <span class="team-code">Lyon</span>
+                        <strong>2</strong>
+                    </div>
+                    <span class="separator">-</span>
+                    <div>
+                        <strong>1</strong>
+                        <span class="team-code">Marseille</span>
+                    </div>
+                </div>
+                <div class="momentum">
+                    <span>Momentum offensif</span>
+                    <div class="bar" aria-hidden="true"><span style="width: 72%"></span></div>
+                    <strong>72%</strong>
+                </div>
+                <ul class="match-events">
+                    <li><span>63'</span> Tir cadre - Lyon</li>
+                    <li><span>58'</span> Changement tactique - Marseille</li>
+                    <li><span>51'</span> But - Lyon</li>
+                </ul>
+            </aside>
+        </section>
+
+        <section class="metrics" id="stats" aria-label="Indicateurs cles du match">
+            <article>
+                <span class="metric-label">Expected goals</span>
+                <strong>2.43</strong>
+                <small>+0.84 vs adversaire</small>
+            </article>
+            <article>
+                <span class="metric-label">Possession utile</span>
+                <strong>61%</strong>
+                <small>Dans le dernier tiers</small>
+            </article>
+            <article>
+                <span class="metric-label">Pressing reussi</span>
+                <strong>38</strong>
+                <small>Recuperations hautes</small>
+            </article>
+            <article>
+                <span class="metric-label">Passes cles</span>
+                <strong>14</strong>
+                <small>5 dans la surface</small>
+            </article>
+        </section>
+
+        <section class="analysis-grid">
+            <article class="panel team-comparison">
+                <div class="section-heading">
+                    <p class="eyebrow">Comparaison</p>
+                    <h2>Equipes face a face</h2>
+                </div>
+                <div class="comparison-row">
+                    <span>Lyon</span>
+                    <div class="dual-bar"><span class="home" style="width: 62%"></span><span class="away" style="width: 38%"></span></div>
+                    <span>Marseille</span>
+                </div>
+                <div class="comparison-table">
+                    <div><span>Tirs</span><strong>17 - 9</strong></div>
+                    <div><span>Duels gagnes</span><strong>54% - 46%</strong></div>
+                    <div><span>Centres reussis</span><strong>8 - 3</strong></div>
+                    <div><span>Transitions rapides</span><strong>11 - 7</strong></div>
+                </div>
+            </article>
+
+            <article class="panel" id="tactique">
+                <div class="section-heading">
+                    <p class="eyebrow">Insights tactiques</p>
+                    <h2>Signaux detectes</h2>
+                </div>
+                <ul class="insights">
+                    <li>
+                        <strong>Cote gauche dominant</strong>
+                        <span>47% des attaques progressent par le couloir gauche avec un taux de centres de 31%.</span>
+                    </li>
+                    <li>
+                        <strong>Bloc adverse fatigue</strong>
+                        <span>Les distances entre lignes augmentent depuis la 55e minute.</span>
+                    </li>
+                    <li>
+                        <strong>Fenetre de pressing</strong>
+                        <span>Les pertes adverses apres relance courte generent 0.38 xG.</span>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="panel report-panel" id="rapports">
+                <div class="section-heading">
+                    <p class="eyebrow">Rapports</p>
+                    <h2>Livrables automatiques</h2>
+                </div>
+                <p>
+                    Generez des syntheses pre-match, mi-temps et post-match avec graphiques,
+                    sequences video a revoir et recommandations pour le staff.
+                </p>
+                <div class="report-actions" id="demo">
+                    <a class="button primary" href="#demo">Planifier une demo</a>
+                    <a class="button secondary" href="#">Telecharger un exemple</a>
+                </div>
+            </article>
+        </section>
+    </main>
 </body>
 </html>
