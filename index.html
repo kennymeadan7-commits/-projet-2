@@ -1,4 +1,54 @@
 <!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foot Insight - Analyse de Match</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Foot Insight</h1>
+      <p>Plateforme d'analyse des matchs de football</p>
+    </div>
+    <div class="controls">
+      <label for="matchSelect">Match</label>
+      <select id="matchSelect"></select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel score-panel">
+      <h2>Résumé du score</h2>
+      <div id="scoreboard" class="scoreboard"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Indicateurs clés</h2>
+      <div id="kpiGrid" class="kpi-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Comparaison d'équipe</h2>
+      <div id="comparisonGrid" class="comparison-grid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Joueurs les plus performants</h2>
+      <div id="topPlayers" class="players-list"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Chronologie des événements</h2>
+      <ul id="timeline" class="timeline"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
