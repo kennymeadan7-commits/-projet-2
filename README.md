@@ -1,18 +1,29 @@
 # Foot Insight - Plateforme d'analyse de matchs de football
 
-Application web légère (HTML/CSS/JS) pour analyser des matchs de football avec des indicateurs clés, comparaisons d'équipes et timeline d'événements.
+Application web légère (HTML/CSS/JS) pour analyser des matchs de football avec visualisations avancées, filtres multi-critères et analyse joueurs.
 
 ## Fonctionnalités
 
-- Sélection d'un match dans une liste.
-- Affichage du score, xG, compétition, date et stade.
-- Calcul automatique des KPI:
-  - Précision des tirs
-  - Précision des passes
-  - Indice de pressing (récupérations ajustées au temps sans ballon)
-- Comparaison visuelle des équipes (possession, tirs, duels, récupérations).
-- Classement des meilleurs joueurs par note.
-- Chronologie des événements du match.
+### Visualisations avancées
+
+- Courbe **xG par minute** (xG cumulé) pour le match principal.
+- Comparaison **par mi-temps** (buts, tirs, xG).
+- **Radar équipe** (passes, tirs, duels, pressing, tirs cadrés).
+
+### Filtres et comparaison de matchs
+
+- Filtres par **équipe**, **compétition**, **date min** et **date max**.
+- Sélection de **2 matchs côte à côte** (match A / match B).
+- Tableau comparatif des indicateurs globaux des deux matchs.
+
+### Joueurs de tableau
+
+- Classement multi-critères avec pondérations ajustables:
+  - note moyenne
+  - chaîne xG
+  - passes clés
+- **Fiche joueur** avec historique sur plusieurs matchs.
+- Sélection d'un joueur par clic dans le tableau.
 
 ## Démarrage local
 
@@ -33,7 +44,8 @@ Le dataset se trouve dans `app.js` (tableau `matches`).
 Pour ajouter un match, insère un nouvel objet avec:
 
 - `home` / `away` (statistiques d'équipe)
-- `players` (nom, rôle, note, xG chain)
+- `shots` (minute, équipe, xG)
+- `players` (nom, rôle, note, chaîne xG, passes clés)
 - `events` (minute, type, détail)
 
-Le dashboard se mettra à jour automatiquement.
+Le dashboard se mettra à jour automatiquement (filtres, classements et visualisations).
